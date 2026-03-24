@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Невідкладні стани в неврології</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --red-light: #E74C3C;
+    --bg: #0A0A0F;
+    --bg2: #12121A;
+    --bg3: #1A1A28;
+    --surface: #1E1E2E;
+    --border: rgba(192,57,43,0.25);
+    --text: #F0EDE8;
+    --text-muted: #8A8A9A;
+    --accent: #FF6B6B;
+    --gold: #D4A574;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(192,57,43,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(192,57,43,0.08) 0%, transparent 60%),
+                var(--bg);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(192,57,43,0.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(192,57,43,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes gridPulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+  }
+
+  .hero-badge {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(192,57,43,0.15);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--red-light);
+    border-radius: 50%;
+    animation: blink 1.2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .hero-title {
+    position: relative;
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 6vw, 72px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+
+  .hero-title .line1 { display: block; color: var(--text); }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--red-light), var(--accent), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    max-width: 500px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+    animation: fadeUp 1s 0.2s ease both;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 56px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 36px; font-weight: 800;
+    color: var(--red-light);
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 16px 36px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .hero-cta:hover { background: var(--red-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(192,57,43,0.4); }
+  .hero-cta svg { transition: transform 0.3s; }
+  .hero-cta:hover svg { transform: translateY(3px); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--red-light); font-weight: 700; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(22px, 4vw, 42px);
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 15px; line-height: 1.8;
+    max-width: 600px; margin-bottom: 56px;
+  }
+
+  /* ─── EMERGENCY CARDS ─── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 32px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(192,57,43,0.35); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .card:hover::before { transform: scaleX(1); }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    background: rgba(192,57,43,0.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin-bottom: 20px;
+    transition: background 0.3s;
+  }
+  .card:hover .card-icon { background: rgba(192,57,43,0.28); }
+
+  .card-severity {
+    display: inline-block;
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .sev-critical { background: rgba(192,57,43,0.2); color: var(--accent); border: 1px solid rgba(192,57,43,0.4); }
+  .sev-high { background: rgba(230,126,34,0.15); color: #E67E22; border: 1px solid rgba(230,126,34,0.3); }
+  .sev-medium { background: rgba(241,196,15,0.1); color: #F1C40F; border: 1px solid rgba(241,196,15,0.2); }
+
+  .card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 17px; font-weight: 600;
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .card p {
+    font-size: 13px; color: var(--text-muted);
+    line-height: 1.7; margin-bottom: 20px;
+  }
+  .card-btn {
+    font-size: 12px; font-weight: 600;
+    color: var(--red-light); letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: gap 0.3s;
+  }
+  .card:hover .card-btn { gap: 12px; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--bg3);
+    border: 1px solid rgba(192,57,43,0.3);
+    border-radius: 16px;
+    max-width: 760px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    transform: scale(0.92) translateY(20px);
+    transition: transform 0.35s ease;
+  }
+  .modal-overlay.active .modal { transform: scale(1) translateY(0); }
+
+  .modal-header {
+    padding: 32px 36px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+  }
+  .modal-title-wrap h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 22px; font-weight: 700; margin-bottom: 8px;
+  }
+  .modal-close {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.06);
+    border: none; border-radius: 8px;
+    color: var(--text); font-size: 18px;
+    cursor: pointer; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(192,57,43,0.3); }
+
+  .modal-body { padding: 32px 36px; }
+
+  .modal-section { margin-bottom: 28px; }
+  .modal-section h4 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--red-light); margin-bottom: 14px;
+  }
+
+  .symptoms-list, .actions-list {
+    list-style: none; display: flex; flex-direction: column; gap: 10px;
+  }
+  .symptoms-list li, .actions-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14px; line-height: 1.6; color: var(--text-muted);
+  }
+  .symptoms-list li::before {
+    content: '▸'; color: var(--red-light); flex-shrink: 0; margin-top: 1px;
+  }
+  .actions-list li { counter-increment: step; }
+  .actions-list { counter-reset: step; }
+  .action-num {
+    width: 24px; height: 24px;
+    background: var(--red);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+
+  .time-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(192,57,43,0.15);
+    border: 1px solid rgba(192,57,43,0.3);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 13px; font-weight: 600; color: var(--accent);
+  }
+
+  .drugs-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
+  }
+  .drug-card {
+    background: var(--bg2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .drug-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .drug-dose { font-size: 12px; color: var(--text-muted); }
+
+  /* ─── ALGORITHM ─── */
+  .algo-section { background: var(--bg2); padding: 80px 20px; }
+  .algo-inner { max-width: 1200px; margin: 0 auto; }
+
+  .algo-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  .algo-step {
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.07);
+    position: relative;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .algo-step:hover { background: rgba(192,57,43,0.08); }
+
+  .step-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 48px; font-weight: 800;
+    color: rgba(192,57,43,0.2);
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+  .step-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 8px; color: var(--text);
+  }
+  .step-desc { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ─── TIMER TOOL ─── */
+  .tools-section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+
+  .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 700px) { .tools-grid { grid-template-columns: 1fr; } }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 32px;
+  }
+  .tool-card h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px; font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* Stroke Timer */
+  #stroke-timer {
+    text-align: center;
+  }
+  .timer-display {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 56px; font-weight: 800;
+    color: var(--red-light);
+    letter-spacing: 2px;
+    margin: 20px 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-display.danger { color: var(--accent); animation: timerPulse 0.5s ease infinite alternate; }
+  @keyframes timerPulse { from { opacity: 1; } to { opacity: 0.5; } }
+
+  .timer-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+
+  .timer-btns { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+  .btn-timer {
+    padding: 10px 24px;
+    border-radius: 6px;
+    border: 1px solid;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .btn-start { background: var(--red); border-color: var(--red); color: #fff; }
+  .btn-start:hover { background: var(--red-light); }
+  .btn-stop { background: transparent; border-color: rgba(255,255,255,0.2); color: var(--text); }
+  .btn-stop:hover { border-color: var(--red-light); color: var(--red-light); }
+  .btn-reset { background: transparent; border-color: rgba(255,255,255,0.1); color: var(--text-muted); }
+
+  /* NIHSS Mini */
+  .nihss-items { display: flex; flex-direction: column; gap: 12px; }
+  .nihss-item {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg2);
+    border-radius: 8px; padding: 12px 16px;
+  }
+  .nihss-item label { font-size: 13px; color: var(--text-muted); }
+  .nihss-score-ctrl { display: flex; align-items: center; gap: 12px; }
+  .nihss-btn {
+    width: 28px; height: 28px;
+    background: rgba(192,57,43,0.2);
+    border: 1px solid rgba(192,57,43,0.3);
+    border-radius: 6px; color: var(--text);
+    font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .nihss-btn:hover { background: var(--red); }
+  .nihss-val {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px; font-weight: 700; min-width: 28px; text-align: center;
+    color: var(--accent);
+  }
+  .nihss-total {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px; background: rgba(192,57,43,0.15);
+    border-radius: 8px; margin-top: 12px;
+    border: 1px solid rgba(192,57,43,0.3);
+  }
+  .nihss-total-label { font-weight: 600; font-size: 14px; }
+  .nihss-total-val {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px; font-weight: 800; color: var(--red-light);
+  }
+  .nihss-interp { font-size: 11px; color: var(--text-muted); text-align: right; margin-top: 6px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 13px; color: var(--text-muted);
+  }
+  footer strong { color: var(--red-light); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--red-dark); border-radius: 3px; }
+
+  /* nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 36px;
+  }
+  .nav-logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px; font-weight: 800;
+    color: var(--text);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--red-light); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red-light); }
+
+  @media (max-width: 600px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 11px; }
+    .modal-body, .modal-header { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🧠 <span>Неврологія</span>&nbsp;9</div>
+  <div class="nav-links">
+    <a href="#states">Стани</a>
+    <a href="#algorithm">Алгоритм</a>
+    <a href="#tools">Інструменти</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge">Кафедра неврології · 9 група</div>
+
+  <h1 class="hero-title">
+    <span class="line1">Невідкладні стани</span>
+    <span class="line2">в неврології</span>
+  </h1>
+
+  <p class="hero-sub">Інтерактивний навчальний посібник з діагностики та надання першої медичної допомоги при гострих неврологічних станах</p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Нозологій</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4.5</div>
+      <div class="stat-label">год тромболізис</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">хв без О₂</div>
+    </div>
+  </div>
+
+  <a class="hero-cta" href="#states">
+    Розпочати вивчення
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+</div>
+
+<!-- EMERGENCY STATES -->
+<section id="states">
+  <div class="section-label">Клінічні стани</div>
+  <h2 class="section-title">Невідкладні неврологічні<br>нозології</h2>
+  <p class="section-desc">Натисніть на картку, щоб переглянути детальний алгоритм діагностики, симптоматику та тактику лікування</p>
+
+  <div class="cards-grid" id="cardsGrid"></div>
+</section>
+
+<!-- ALGORITHM -->
+<div class="algo-section" id="algorithm">
+  <div class="algo-inner">
+    <div class="section-label">Загальний алгоритм</div>
+    <h2 class="section-title" style="margin-bottom:48px">Тактика при будь-якому<br>невідкладному стані</h2>
+    <div class="algo-steps" id="algoSteps"></div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<div class="tools-section" id="tools">
+  <div class="section-label">Клінічні інструменти</div>
+  <h2 class="section-title" style="margin-bottom:12px">Практичні шкали</h2>
+  <p class="section-desc">Таймер інсульту та шкала NIHSS для швидкої оцінки стану пацієнта</p>
+
+  <div class="tools-grid">
+    <!-- Stroke timer -->
+    <div class="tool-card" id="stroke-timer">
+      <h3>⏱ Таймер інсульту</h3>
+      <div class="timer-label">Час від початку симптомів</div>
+      <div class="timer-display" id="timerDisplay">00:00:00</div>
+      <div class="timer-label" id="timerStatus">Вікно тромболізису: 4 год 30 хв</div>
+      <div class="timer-btns">
+        <button class="btn-timer btn-start" onclick="startTimer()">▶ Старт</button>
+        <button class="btn-timer btn-stop" onclick="stopTimer()">⏸ Пауза</button>
+        <button class="btn-timer btn-reset" onclick="resetTimer()">↺ Скид</button>
+      </div>
+    </div>
+
+    <!-- NIHSS -->
+    <div class="tool-card">
+      <h3>📊 Шкала NIHSS (міні)</h3>
+      <div class="nihss-items" id="nihssItems"></div>
+      <div class="nihss-total">
+        <span class="nihss-total-label">Загальний бал</span>
+        <span class="nihss-total-val" id="nihssTotal">0</span>
+      </div>
+      <div class="nihss-interp" id="nihssInterp">Введіть дані для інтерпретації</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <div class="modal-title-icon" id="mIcon" style="font-size:32px;margin-bottom:8px"></div>
+        <h2 id="mTitle"></h2>
+        <div id="mSeverity"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h4>Критичний час</h4>
+        <div class="time-badge" id="mTime"></div>
+      </div>
+      <div class="modal-section">
+        <h4>Ключові симптоми</h4>
+        <ul class="symptoms-list" id="mSymptoms"></ul>
+      </div>
+      <div class="modal-section">
+        <h4>Невідкладна допомога</h4>
+        <ol class="actions-list" id="mActions"></ol>
+      </div>
+      <div class="modal-section">
+        <h4>Препарати вибору</h4>
+        <div class="drugs-grid" id="mDrugs"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Кафедра неврології · <strong>Невідкладні стани в неврології</strong> · 9 група · 2024–2025 н.р.</p>
+  <p style="margin-top:8px;font-size:11px">Матеріал призначений виключно для навчальних цілей</p>
+</footer>
+
+<script>
+const conditions = [
+  {
+    icon: '🧠',
+    severity: 'critical',
+    severityLabel: 'КРИТИЧНИЙ',
+    title: 'Ішемічний інсульт',
+    desc: 'Гостре порушення мозкового кровообігу внаслідок оклюзії артерії. Вікно тромболізису — 4,5 год.',
+    time: '⏱ Тромболізис: до 4.5 годин від початку',
+    symptoms: [
+      'Раптова слабкість або оніміння половини тіла (геміпарез/геміплегія)',
+      'Девіація язика, згладженість носогубної складки',
+      'Порушення мови (афазія, дизартрія)',
+      'Порушення зору: геміанопсія, диплопія',
+      'Порушення координації, атаксія хода',
+      'Раптовий сильний головний біль'
+    ],
+    actions: [
+      'Виклик 103, позиція 30° з піднятим головним кінцем',
+      'Визначення рівня глікемії (виключити гіпоглікемію)',
+      'Нейровізуалізація: КТ/МРТ голови терміново',
+      'Оцінка NIHSS, критерії тромболізису',
+      'Системний тромболіз (rt-PA 0.9 мг/кг) або тромбектомія',
+      'Контроль АТ, температури, глюкози, сатурації'
+    ],
+    drugs: [
+      { name: 'Альтеплаза (rt-PA)', dose: '0.9 мг/кг, макс 90 мг' },
+      { name: 'Аспірин', dose: '325 мг (після КТ, виключення ГІ)' },
+      { name: 'Клопідогрель', dose: '75 мг/доб (вторинна профілактика)' },
+      { name: 'NaCl 0.9%', dose: 'Внутрішньовенна інфузія' },
+    ]
+  },
+  {
+    icon: '🩸',
+    severity: 'critical',
+    severityLabel: 'КРИТИЧНИЙ',
+    title: 'Геморагічний інсульт',
+    desc: 'Крововилив у мозок або субарахноїдальний простір. Відрізняється від ішемічного за наслідками лікування.',
+    time: '🚨 Хірургія: індивідуально, перші години',
+    symptoms: [
+      '"Удар грому" — раптовий нестерпний головний біль',
+      'Швидка втрата свідомості або кома',
+      'Менінгеальні знаки (ригідність потилиці, симптом Керніга)',
+      'Блювання фонтаном без нудоти',
+      'Осередкова неврологічна симптоматика',
+      'Різке підвищення АТ (>220/120 мм рт.ст.)'
+    ],
+    actions: [
+      'Нейровізуалізація КТ — НЕГАЙНО (гіперденсна зона = кров)',
+      'Контроль АТ: знижувати обережно до 140-160 мм рт.ст.',
+      'Скасувати всі антикоагулянти і антиагреганти',
+      'Нейрохірургічна консультація (евакуація гематоми)',
+      'Профілактика вазоспазму при САК (німодипін)',
+      'ІВЛ при порушенні свідомості (ШКГ ≤ 8)'
+    ],
+    drugs: [
+      { name: 'Німодипін', dose: '60 мг кожні 4 год (САК)' },
+      { name: 'Манітол 15%', dose: '0.5-1 г/кг в/в при набряку' },
+      { name: 'Вікасол (К1)', dose: 'При коагулопатії' },
+      { name: 'Лабеталол', dose: 'Контроль АТ' },
+    ]
+  },
+  {
+    icon: '⚡',
+    severity: 'critical',
+    severityLabel: 'КРИТИЧНИЙ',
+    title: 'Епілептичний статус',
+    desc: 'Безперервний або повторювані напади > 30 хв без відновлення свідомості. Летальність без лікування висока.',
+    time: '⚡ Лікування: розпочати до 5 хвилин',
+    symptoms: [
+      'Тонічно-клонічні судоми, що тривають > 5 хвилин',
+      'Відсутність відновлення свідомості між нападами',
+      'Ціаноз, апное, прикус язика',
+      'Мимовільне сечовипускання або дефекація',
+      'Підвищення температури тіла (гіпертермія)',
+      'Рабдоміоліз — міоглобінурія (темна сеча)'
+    ],
+    actions: [
+      'Забезпечення прохідності дихальних шляхів, O₂',
+      'Внутрішньовенний доступ, глюкоза крові',
+      'Бензодіазепіни: діазепам 10 мг або лоразепам 4 мг в/в',
+      'При неефективності: фенітоїн 20 мг/кг або леветирацетам',
+      'Рефрактерний статус: пропофол або тіопентал + ШВЛ',
+      'Пошук причини (КТ, ЛП, метаболіти)'
+    ],
+    drugs: [
+      { name: 'Діазепам', dose: '10 мг в/в або ректально' },
+      { name: 'Лоразепам', dose: '4 мг в/в (перевага)' },
+      { name: 'Леветирацетам', dose: '3000 мг в/в за 15 хв' },
+      { name: 'Пропофол', dose: 'Рефрактерний ЕС: 1-2 мг/кг' },
+    ]
+  },
+  {
+    icon: '🌡️',
+    severity: 'high',
+    severityLabel: 'ВИСОКИЙ',
+    title: 'Менінгіт / Енцефаліт',
+    desc: 'Запалення мозкових оболонок або речовини мозку. Бактеріальний менінгіт — надзвичайна ургентність.',
+    time: '💊 Антибіотики: до 60 хвилин від госпіталізації',
+    symptoms: [
+      'Класична тріада: гарячка + головний біль + ригідність потилиці',
+      'Симптом Керніга та Брудзинського позитивні',
+      'Петехіальний або геморагічний висип (менінгококемія!)',
+      'Світлобоязнь і фонофобія',
+      'Порушення свідомості, дезорієнтація',
+      'Вогнищева симптоматика, судоми (енцефаліт)'
+    ],
+    actions: [
+      'Люмбальна пункція (після КТ якщо є вогнищева симпт.)',
+      'Негайно антибіотики НЕ ЧЕКАЮЧИ результатів ЛП',
+      'Дексаметазон 0.15 мг/кг кожні 6 год — 4 дні',
+      'Ізоляція пацієнта (N. meningitidis — крапельний шлях)',
+      'Контроль ВЧТ, профілактика набряку мозку',
+      'Ацикловір при підозрі на герпетичний енцефаліт'
+    ],
+    drugs: [
+      { name: 'Цефтріаксон', dose: '2 г в/в кожні 12 год' },
+      { name: 'Дексаметазон', dose: '0.15 мг/кг × 4 р/д' },
+      { name: 'Ацикловір', dose: '10 мг/кг в/в (герпес)' },
+      { name: 'Ампіцилін', dose: '2 г в/в (Listeria ≥50р)' },
+    ]
+  },
+  {
+    icon: '🩺',
+    severity: 'high',
+    severityLabel: 'ВИСОКИЙ',
+    title: 'ТІА (транзиторна ішемічна атака)',
+    desc: 'Минуще порушення мозкового кровообігу < 24 год без залишкового дефекту. Висока загроза інсульту!',
+    time: '🔎 Обстеження: протягом 24 годин від ТІА',
+    symptoms: [
+      'Раптова геміплегія або геміпарез — минущий',
+      'Порушення мови (афазія) тривалістю хвилини-години',
+      'Амавроз — тимчасова сліпота одного ока',
+      'Диплопія, системне запаморочення, атаксія',
+      'Дизартрія, дисфагія',
+      'Повне відновлення неврологічного дефіциту'
+    ],
+    actions: [
+      'Оцінка за шкалою ABCD² (стратифікація ризику)',
+      'Терміново: КТ/МРТ, ЕКГ, ЕхоКГ, Доплер',
+      'Подвійна антитромбоцитарна терапія (перші 21 день)',
+      'Статини в максимальній дозі негайно',
+      'Виявлення та усунення ФР (АТ, ЦД, аритмія)',
+      'Госпіталізація: ABCD² ≥ 4 або кардіоемболічна ТІА'
+    ],
+    drugs: [
+      { name: 'Аспірин', dose: '325 мг → 100 мг/д' },
+      { name: 'Клопідогрель', dose: '75 мг/д (21 день ×2)' },
+      { name: 'Аторвастатин', dose: '80 мг/д' },
+      { name: 'Периндоприл', dose: 'АТ-контроль' },
+    ]
+  },
+  {
+    icon: '😵',
+    severity: 'high',
+    severityLabel: 'ВИСОКИЙ',
+    title: 'Гіпертонічна енцефалопатія',
+    desc: 'Гостре ураження мозку при критичному підвищенні АТ (> 180/120). PRES синдром.',
+    time: '⬇️ АТ знижувати: 10-20% за першу годину',
+    symptoms: [
+      'АТ вище 180/120 мм рт.ст. (гіпертонічний криз 3 ступ.)',
+      'Сильний дифузний головний біль',
+      'Нудота та блювання центрального генезу',
+      'Порушення зору (розмитість, скотоми, сліпота)',
+      'Судоми та порушення свідомості',
+      'МРТ: FLAIR-гіперінтенсивність в тім\'яно-потиличних зонах'
+    ],
+    actions: [
+      'Моніторинг АТ кожні 5 хв',
+      'Знижувати АТ поступово: не більше 25% за 1-2 год',
+      'Нітропрусид натрію або лабеталол в/в',
+      'Не допускати різкого падіння АТ (ішемія!)',
+      'МРТ: виключити геморагічний інсульт',
+      'Усунути тригер гіпертонічного кризу'
+    ],
+    drugs: [
+      { name: 'Нітропрусид Na', dose: '0.25-10 мкг/кг/хв' },
+      { name: 'Лабеталол', dose: '20 мг в/в болюс, потім краплинно' },
+      { name: 'Нікардипін', dose: '5-15 мг/год в/в' },
+      { name: 'Магнію сульфат', dose: '4 г в/в (при прееклампсії)' },
+    ]
+  },
+  {
+    icon: '😮‍💨',
+    severity: 'medium',
+    severityLabel: 'СЕРЕДНІЙ',
+    title: 'Мігренозний статус',
+    desc: 'Некупований мігренозний напад > 72 годин. Виснажливий стан з ризиком ускладнень.',
+    time: '💊 Інфузійна терапія + анальгезія в умовах стаціонару',
+    symptoms: [
+      'Пульсуючий однобічний головний біль > 72 год',
+      'Виражена нудота та блювання → дегідратація',
+      'Свіло- і звукобоязнь максимальної інтенсивності',
+      'Аура: зорові, сенсорні, мовленнєві феномени',
+      'Без ознак менінгізму (диф. діагноз!)',
+      'Виснаження, зневоднення, тахікардія'
+    ],
+    actions: [
+      'Спокій у затемненій тихій кімнаті',
+      'Внутрішньовенна регідратація (NaCl 0.9%)',
+      'Метоклопрамід 10 мг в/в (протиблювотне + потенціює анальгетики)',
+      'Кеторолак 30 мг в/в або дексаметазон 10 мг в/в',
+      'Триптани якщо не застосовувались > 10 днів',
+      'КТ/МРТ — виключити небезпечні причини'
+    ],
+    drugs: [
+      { name: 'Метоклопрамід', dose: '10 мг в/в' },
+      { name: 'Кеторолак', dose: '30 мг в/в' },
+      { name: 'Дексаметазон', dose: '10 мг в/в одноразово' },
+      { name: 'Суматриптан', dose: '6 мг п/ш або 100 мг per os' },
+    ]
+  },
+  {
+    icon: '🫀',
+    severity: 'critical',
+    severityLabel: 'КРИТИЧНИЙ',
+    title: 'Синдром Гійєна-Барре (гостра фаза)',
+    desc: 'Гостра демієлінізуюча полінейропатія. Висхідний параліч — загроза зупинки дихання.',
+    time: '🫁 ЖЄЛ: моніторинг кожні 4-6 годин',
+    symptoms: [
+      'Висхідна слабкість — починається з ніг',
+      'Арефлексія (відсутність сухожилкових рефлексів)',
+      'Двобічний параліч лицьового нерва',
+      'Біль у спині та кінцівках (часто передує)',
+      'Вегетативна нестабільність: аритмія, коливання АТ',
+      'ЖЄЛ < 15-20 мл/кг → ШВЛ'
+    ],
+    actions: [
+      'Контроль ЖЄЛ кожні 4-6 год (порогова < 20 мл/кг → ВРІТ)',
+      'Інтубація при ЖЄЛ < 15 мл/кг або SpO₂ < 92%',
+      'Імуноглобулін в/в (IVIG) 0.4 г/кг × 5 днів або',
+      'Плазмаферез 4-6 сеансів (рівноцінна ефективність)',
+      'Гепарин — профілактика тромбоемболії',
+      'Моніторинг серця, АТ, ФВД безперервно'
+    ],
+    drugs: [
+      { name: 'IVIG', dose: '0.4 г/кг/д × 5 днів' },
+      { name: 'Плазмаферез', dose: '4-6 сеансів' },
+      { name: 'Клексан', dose: '40 мг п/ш/д (тромбопроф.)' },
+      { name: 'Контроль болю', dose: 'Габапентин, НПЗП' },
+    ]
+  }
+];
+
+const algoSteps = [
+  { num: '01', title: 'Безпека', desc: 'Оцінка місця. Власна безпека. Виклик бригади ШМД.' },
+  { num: '02', title: 'АВСDE', desc: 'Airway — Breathing — Circulation — Disability — Exposure.' },
+  { num: '03', title: 'Свідомість', desc: 'Шкала Глазго (ШКГ). Зіниці, рефлекси стовбура.' },
+  { num: '04', title: 'Час', desc: 'Коли? Раптово чи поступово? Тригери? Останній раз "норма"?' },
+  { num: '05', title: 'Нейровізуалізація', desc: 'КТ без контрасту — первинно. МРТ — уточнення.' },
+  { num: '06', title: 'Лаб. дані', desc: 'Глюкоза, коагулограма, ЗАК, електроліти, токсини.' },
+  { num: '07', title: 'Лікування', desc: 'Специфічне залежно від нозології. Симптоматика.' },
+  { num: '08', title: 'Моніторинг', desc: 'АТ, ЧСС, SpO₂, глюкоза, температура кожні 15-30 хв.' },
+];
+
+const nihssItems = [
+  { label: 'Рівень свідомості', max: 3 },
+  { label: 'Мовлення (афазія)', max: 3 },
+  { label: 'Рухи кінцівок', max: 4 },
+  { label: 'Чутливість', max: 2 },
+  { label: 'Погляд (парез)', max: 2 },
+  { label: 'Зір', max: 3 },
+];
+
+// Render cards
+const grid = document.getElementById('cardsGrid');
+conditions.forEach((c, i) => {
+  const sevClass = c.severity === 'critical' ? 'sev-critical' : c.severity === 'high' ? 'sev-high' : 'sev-medium';
+  grid.innerHTML += `
+    <div class="card" onclick="openModal(${i})">
+      <div class="card-icon">${c.icon}</div>
+      <span class="card-severity ${sevClass}">${c.severityLabel}</span>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      <div class="card-btn">Детальніше →</div>
+    </div>`;
+});
+
+// Render algo steps
+const algoEl = document.getElementById('algoSteps');
+algoSteps.forEach(s => {
+  algoEl.innerHTML += `
+    <div class="algo-step">
+      <div class="step-num">${s.num}</div>
+      <div class="step-title">${s.title}</div>
+      <div class="step-desc">${s.desc}</div>
+    </div>`;
+});
+
+// Render NIHSS
+const nihssEl = document.getElementById('nihssItems');
+let nihssVals = new Array(nihssItems.length).fill(0);
+nihssItems.forEach((item, i) => {
+  nihssEl.innerHTML += `
+    <div class="nihss-item">
+      <label>${item.label}</label>
+      <div class="nihss-score-ctrl">
+        <button class="nihss-btn" onclick="changeNihss(${i},-1)">−</button>
+        <span class="nihss-val" id="nv${i}">0</span>
+        <button class="nihss-btn" onclick="changeNihss(${i},1)">+</button>
+      </div>
+    </div>`;
+});
+
+function changeNihss(idx, delta) {
+  nihssVals[idx] = Math.max(0, Math.min(nihssItems[idx].max, nihssVals[idx] + delta));
+  document.getElementById('nv' + idx).textContent = nihssVals[idx];
+  const total = nihssVals.reduce((a, b) => a + b, 0);
+  document.getElementById('nihssTotal').textContent = total;
+  const interp = total === 0 ? 'Норма' :
+    total <= 4 ? 'Мінімальний дефіцит' :
+    total <= 15 ? 'Помірний інсульт' :
+    total <= 24 ? 'Тяжкий інсульт' : 'Вкрай тяжкий';
+  document.getElementById('nihssInterp').textContent = '→ ' + interp;
+}
+
+// Modal
+function openModal(i) {
+  const c = conditions[i];
+  document.getElementById('mIcon').textContent = c.icon;
+  document.getElementById('mTitle').textContent = c.title;
+  const sevClass = c.severity === 'critical' ? 'sev-critical' : c.severity === 'high' ? 'sev-high' : 'sev-medium';
+  document.getElementById('mSeverity').innerHTML = `<span class="card-severity ${sevClass}" style="margin-top:8px">${c.severityLabel}</span>`;
+  document.getElementById('mTime').textContent = c.time;
+  document.getElementById('mSymptoms').innerHTML = c.symptoms.map(s => `<li>${s}</li>`).join('');
+  document.getElementById('mActions').innerHTML = c.actions.map((a, n) => `<li><span class="action-num">${n+1}</span>${a}</li>`).join('');
+  document.getElementById('mDrugs').innerHTML = c.drugs.map(d => `<div class="drug-card"><div class="drug-name">${d.name}</div><div class="drug-dose">${d.dose}</div></div>`).join('');
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) { if (e.target === document.getElementById('modalOverlay')) closeModalDirect(); }
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+// Timer
+let timerInterval = null, timerSeconds = 0, timerRunning = false;
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    updateTimerDisplay();
+  }, 1000);
+}
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+}
+function resetTimer() {
+  stopTimer();
+  timerSeconds = 0;
+  updateTimerDisplay();
+}
+function updateTimerDisplay() {
+  const h = Math.floor(timerSeconds / 3600);
+  const m = Math.floor((timerSeconds % 3600) / 60);
+  const s = timerSeconds % 60;
+  const disp = document.getElementById('timerDisplay');
+  disp.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const totalMin = timerSeconds / 60;
+  const status = document.getElementById('timerStatus');
+  if (totalMin < 270) {
+    disp.className = 'timer-display';
+    const rem = 270 - totalMin;
+    status.textContent = `✅ Вікно тромболізису: ще ${Math.floor(rem)} хв`;
+    status.style.color = '#2ECC71';
+  } else {
+    disp.className = 'timer-display danger';
+    status.textContent = '🚫 Вікно тромболізису ЗАКРИТЕ';
+    status.style.color = 'var(--accent)';
+  }
+}
+</script>
+</body>
+</html>
